@@ -1,0 +1,130 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rentalfinder"
+version = "0.1.0"
+description = "Apartment rental scraper with noise score integration"
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    {name = "Alex Doe", email = "you@example.com"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+]
+
+dependencies = [
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "lxml>=4.9.0",
+    "playwright>=1.40.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.4.0",
+    "pytest-mock>=3.12.0",
+    "pytest-cov>=4.1.0",
+    "responses>=0.24.0",
+]
+dev = [
+    "ruff>=0.4.0",
+    "pyright>=1.1.350",
+    "pre-commit>=3.6.0",
+]
+
+[project.scripts]
+rentalfinder = "main:main"
+
+[tool.setuptools]
+py-modules = ["main", "apartments_scraper_playwright", "database", "howloud_client", "page_cache"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "B",      # flake8-bugbear
+    "C4",     # flake8-comprehensions
+    "UP",     # pyupgrade
+    "SIM",    # flake8-simplify
+]
+ignore = [
+    "E501",   # line too long (handled by formatter)
+    "B008",   # function call in default argument (used in FastAPI)
+    "SIM108", # ternary operator (sometimes less readable)
+    "SIM103", # return condition directly (sometimes less readable)
+    "SIM105", # contextlib.suppress (try/except more explicit)
+    "SIM102", # collapsible if (nested ifs can be clearer)
+    "SIM110", # any() instead of for loop (explicit loop more readable)
+    "SIM118", # dict.keys() is explicit
+    "E741",   # ambiguous variable name (l is fine in comprehensions)
+    "B007",   # unused loop variable (use _ prefix manually if needed)
+    "B905",   # zip without strict (Python 3.10+ feature, explicit ok)
+    "C416",   # dict comprehension can be clearer than dict()
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/database.py" = ["E711"]  # SQLAlchemy uses == None for ORM queries
+"src/sheet/__init__.py" = ["F401"]  # Lazy imports via __getattr__
+"tests/**/*.py" = [
+    "E712",   # Explicit True/False comparison clearer in tests
+    "F841",   # Unused vars can be for side effects in tests
+    "SIM117", # Nested with statements clearer in test fixtures
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src", "config"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pyright]
+include = ["src", "tests"]
+exclude = ["archive", "venv", ".venv"]
+pythonVersion = "3.12"
+venvPath = "."
+venv = "venv"
+typeCheckingMode = "standard"
+reportMissingImports = true
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+markers = [
+    "unit: Unit tests (fast, no external dependencies)",
+    "integration: Integration tests (slow, hits real APIs)",
+    "integration_mocked: Mocked integration tests (medium, uses mocks)",
+]
+addopts = "--verbose --tb=short --strict-markers"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+[tool.coverage.run]
+source = ["src", "config", "dana_score", "database"]
+omit = ["tests/*", "archive/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+fail_under = 60

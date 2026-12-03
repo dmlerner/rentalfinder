@@ -1,0 +1,11 @@
+#!/bin/bash
+# Quick launcher for TUI review interface
+
+# Get the directory where this script is located
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+# Activate venv
+source "$SCRIPT_DIR/venv/bin/activate"
+
+# Run review mode with all arguments passed through
+python "$SCRIPT_DIR/main.py" --review "$@"

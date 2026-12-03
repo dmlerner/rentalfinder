@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rental Listings Browser</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .header {
+            background: #2a2a2a;
+            padding: 20px;
+            border-bottom: 2px solid #3a3a3a;
+        }
+        .header h1 {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .listing-card {
+            background: #2a2a2a;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .listing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        }
+        .listing-thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .listing-info {
+            padding: 15px;
+        }
+        .listing-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 8px;
+        }
+        .listing-details {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+        .listing-location {
+            font-size: 14px;
+            color: #ccc;
+        }
+        .image-count {
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 5px 10px;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .no-images {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Rental Listings ({{ listings|length }} with images)</h1>
+    </div>
+
+    <div class="container">
+        {% if listings %}
+        <div class="listings-grid">
+            {% for listing in listings %}
+            <a href="/listing/{{ listing.listing_id }}" class="listing-card">
+                <div style="position: relative;">
+                    <img class="listing-thumbnail" src="/images/{{ listing.listing_id }}/0.jpg" alt="{{ listing.title }}">
+                    <div class="image-count">{{ listing.image_count }} photos</div>
+                </div>
+                <div class="listing-info">
+                    <div class="listing-price">${{ listing.price | int }}/mo</div>
+                    <div class="listing-details">
+                        {{ listing.bedrooms }} bed,
+                        {{ listing.bathrooms or '?' }} bath
+                        {% if listing.sqft %}, {{ listing.sqft }} sqft{% endif %}
+                    </div>
+                    <div class="listing-location">{{ listing.city }}</div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-images">
+            <h2>No images downloaded yet</h2>
+            <p>Run download_images.py to download listing images</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+# Virtual environments (regenerable)
+venv/
+.venv/
+env/
+ENV/
+
+# Python bytecode (regenerable)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# pytest cache (regenerable)
+.pytest_cache/
+
+# Coverage (regenerable)
+.coverage
+htmlcov/
+
+# IDE local config
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Insync temp files
+.~*.insyncdl
+
+# Cache directories (all file-based JSON caches)
+.cache/
+.howloud_cache/
+.freshness_cache/
+.image_cache/
+.listing_cache/
+.apify_cache/
+.distance_cache/
+.geocode_cache/
+.forward_geocode_cache/
+.census_cache/
+.school_data_cache/
+
+# Pre-rawjson migration backup (regenerable from listings DB)
+.listing_cache_pre_rawjson_backup/
+.listing_cache_sold_backup/
+
+# Claude Code session state (local, per-tool)
+.claude/
+
+# Run logs (regenerable per run)
+logs/
+
+# Validation reports (timestamped per run, regenerable)
+validation/
+
+# Database files (local state)
+*.db
+*.db-journal
+*.db.backup*
+*.db.bak*
+
+# Downloaded data (large, regenerable)
+data/
+images/
+images_original/
+dana_review_images/
+
+# Build artifacts
+*.egg-info/
+
+# Credentials (sensitive)
+google_sheets_credentials.json
+google_maps_api_key.txt
+
+# Backup files
+drive_times_backup*.json
+
+# Debug/test output
+.debug/
+
+# Pre-commit (local config)
+.pre-commit-config.yaml
+
+# CSVs (generated output)
+*.csv
+
+.github-share-export
